@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,46 +7,90 @@
 <style>
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
          background: #f8fafc; color: #0f172a; line-height: 1.6; }
-  header { background: #081f59; color: #fff; padding: 40px 20px; text-align: center; }
-  header h1 { margin: 0; font-size: 26px; }
+  header { background: #081f59; color: #fff; padding: 32px 20px 36px; text-align: center; }
+  header img.app { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 14px;
+                   box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: .01em; }
   header p { margin: 8px 0 0; color: #b9c8e8; font-size: 14px; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 60px; }
+  .lang { position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; }
+  .lang button { border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff;
+                 padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: #e4652c; border-color: #e4652c; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 40px; }
   .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
           padding: 20px; margin-bottom: 16px; }
   h2 { font-size: 17px; margin: 0 0 8px; color: #081f59; }
   a { color: #e4652c; font-weight: 600; }
-  .btn { display: inline-block; background: #e4652c; color: #fff; padding: 12px 20px;
-         border-radius: 10px; text-decoration: none; font-weight: 700; margin-top: 8px; }
-  footer { text-align: center; font-size: 12px; color: #64748b; padding: 24px; }
+  .btn { display: inline-block; background: #e4652c; color: #fff; padding: 13px 22px;
+         border-radius: 10px; text-decoration: none; font-weight: 700; margin-top: 10px; }
+  .muted { font-size: 13px; color: #64748b; margin-top: 12px; }
+  footer { text-align: center; padding: 26px 20px 40px; }
+  footer img { width: 190px; max-width: 70%; opacity: .85; }
+  footer p { font-size: 12px; color: #64748b; margin: 10px 0 0; }
+  [data-lang="fr"] .en, [data-lang="en"] .fr { display: none; }
 </style>
 </head>
 <body>
 <header>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <img class="app" src="app-icon.png" alt="GestionArrow">
   <h1>GestionArrow</h1>
-  <p>Vos finances, en toute clarté · Développé par ArrowCible</p>
+  <p class="fr">Vos finances, en toute clarté · Développé par ArrowCible</p>
+  <p class="en">Your finances, clearly · Developed by ArrowCible</p>
 </header>
 <main>
   <div class="card">
-    <h2>Télécharger l'application</h2>
-    <p>Application Android de gestion de budget : revenus, dépenses, objectifs
-       d'épargne et dettes. Fonctionne entièrement hors ligne.</p>
+    <h2 class="fr">Télécharger l'application</h2>
+    <h2 class="en">Download the app</h2>
+    <p class="fr">Application Android de gestion de budget : revenus, dépenses,
+       objectifs d'épargne et dettes. Fonctionne entièrement hors ligne.</p>
+    <p class="en">Android budget manager: income, expenses, savings goals and
+       debts. Works fully offline.</p>
     <a class="btn" href="https://github.com/hjevh/GestionArrow-dist/releases/latest/download/GestionArrow-app.apk">
-      Télécharger l'APK
+      <span class="fr">Télécharger l'APK</span><span class="en">Download the APK</span>
     </a>
-    <p style="font-size:13px;color:#64748b;margin-top:12px">
-      Android demandera d'autoriser l'installation depuis cette source.
+    <p class="muted fr">Android demandera d'autoriser l'installation depuis cette source.</p>
+    <p class="muted en">Android will ask you to allow installs from this source.</p>
+  </div>
+  <div class="card">
+    <h2 class="fr">Documents légaux</h2>
+    <h2 class="en">Legal documents</h2>
+    <p>
+      <a href="politique-confidentialite.html">
+        <span class="fr">Politique de confidentialité</span>
+        <span class="en">Privacy policy</span>
+      </a>
     </p>
   </div>
   <div class="card">
-    <h2>Documents légaux</h2>
-    <p><a href="politique-confidentialite.html">Politique de confidentialité</a></p>
-  </div>
-  <div class="card">
-    <h2>Support</h2>
+    <h2 class="fr">Support</h2>
+    <h2 class="en">Support</h2>
     <p>WhatsApp : <a href="https://wa.me/237620504477">+237 620 504 477</a></p>
     <p>Facebook : <a href="https://www.facebook.com/share/19tueA28iJ/">ArrowCible</a></p>
   </div>
 </main>
-<footer>GestionArrow · ArrowCible · Cameroun</footer>
+<footer>
+  <img src="arrowcible-logo.png" alt="ArrowCible — Your Vision. Our Precision.">
+  <p class="fr">GestionArrow · ArrowCible · Cameroun</p>
+  <p class="en">GestionArrow · ArrowCible · Cameroon</p>
+</footer>
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll('[data-set-lang]');
+  function apply(lang) {
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    try { localStorage.setItem('ga_lang', lang); } catch (e) {}
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.setLang)));
+  let saved = null;
+  try { saved = localStorage.getItem('ga_lang'); } catch (e) {}
+  if (saved) apply(saved);
+  else if ((navigator.language || 'fr').toLowerCase().startsWith('en')) apply('en');
+</script>
 </body>
 </html>
